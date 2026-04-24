@@ -1,6 +1,7 @@
 import random
 from flask import Flask, render_template, request, redirect
 from flask_sqlalchemy import SQLAlchemy
+from werkzeug.exceptions import HTTPException
 
 app = Flask(__name__)
 
@@ -30,7 +31,16 @@ def numeroimpar(number):
         historico[number] = c+1
         return str(c+1)
 
+@app.route("/requisicao/<id>")
+def requisicao(id):
+    if not historico.get(str(id)):
+        return "id não testado", 404
+    else:
+        return str(historico.get(str(id)))
 
+@app.errorhandler(HTTPException)
+def handle_exception(e):
+    return "erro"
 
 
 if __name__ == "__main__":
