@@ -38,6 +38,11 @@ def requisicao(id):
     else:
         return str(historico.get(str(id)))
 
+@app.route("/salvar/<id>/<numero>")
+def salvar(id, numero):
+    historico[id] = numero
+    return "numero salvo com sucesso"
+
 @app.errorhandler(HTTPException)
 def handle_exception(e):
     return "erro"
